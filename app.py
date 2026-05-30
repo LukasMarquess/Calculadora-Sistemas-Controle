@@ -15,8 +15,8 @@ except FileNotFoundError:
 # Menu Lateral com ícones
 st.sidebar.title("🧭 Navegação")
 pagina = st.sidebar.radio("Selecione o tipo de questão:", [
-    "📊 Matrizes Diretas", 
-    "🔄 FT para Espaço de Estados"
+    "Matrizes Diretas", 
+    "FT para Espaço de Estados"
 ])
 
 # Função para construir as matrizes na tela
@@ -44,7 +44,7 @@ def parse_matrix_grid(matrix_list):
 def show_characteristic_polynomial(A, n):
     s = sp.Symbol('s')
     I_mat = sp.eye(n)
-    st.header(r"🔢 1. Polinômio Característico e Estabilidade")
+    st.header(r"1. Polinômio Característico e Estabilidade")
     sI = s * I_mat
     st.markdown(r"**Passo 1.1: Matriz $sI$ e $A$**")
     st.latex(r"sI = " + sp.latex(sI) + r", \quad A = " + sp.latex(A))
@@ -62,7 +62,7 @@ def show_characteristic_polynomial(A, n):
     st.latex(r"\text{Pólos: } " + sp.latex(roots))
 
 def show_controllability_detailed(A, B, n, prefix="2"):
-    st.header(f"🎛️ {prefix}. Matriz de Controlabilidade ($\mathcal{{C}}$)")
+    st.header(f"{prefix}. Matriz de Controlabilidade ($\mathcal{{C}}$)")
     st.markdown(r"$\mathcal{C} = \begin{bmatrix} B & AB & A^2B & \dots & A^{n-1}B \end{bmatrix}$")
     
     U_cols = [B]
@@ -87,7 +87,7 @@ def show_controllability_detailed(A, B, n, prefix="2"):
     return U, det_U
 
 def show_observability_detailed(A, C, n, prefix="3"):
-    st.header(f"👁️ {prefix}. Matriz de Observabilidade ($\mathcal{{O}}$)")
+    st.header(f"{prefix}. Matriz de Observabilidade ($\mathcal{{O}}$)")
     st.markdown(r"$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \dots \\ CA^{n-1} \end{bmatrix}$")
     
     V_rows = [C]
@@ -168,11 +168,11 @@ def show_ackermann_detailed(A, n, matriz_base, poles_str, is_K):
 # LÓGICA DAS PÁGINAS
 # ==========================================
 
-if pagina == "📊 Matrizes Diretas":
-    st.title("🧮 Calculadora de Espaço de Estados")
+if pagina == "Matrizes Diretas":
+    st.title("Calculadora de Espaço de Estados")
     st.markdown(r"### Resolução Passo a Passo Detalhada")
 
-    with st.expander("📝 Inserir Dados do Sistema", expanded=True):
+    with st.expander("Inserir Dados do Sistema", expanded=True):
         ordem = st.number_input("Dimensão do Sistema (n)", min_value=2, max_value=6, value=3)
         st.markdown("<br>", unsafe_allow_html=True)
         
@@ -194,7 +194,7 @@ if pagina == "📊 Matrizes Diretas":
         st.divider()
         poles_input = st.text_input("Pólos Desejados (separados por vírgula, use 'I' para imaginário)", "-2+I, -2-I, -10")
 
-    if st.button("🚀 Resolver Passo a Passo"):
+    if st.button("Resolver Passo a Passo"):
         with st.spinner('Matemática a acontecer... Por favor aguarde! ⏳'):
             time.sleep(0.5)
             try:
@@ -211,13 +211,13 @@ if pagina == "📊 Matrizes Diretas":
                 
                 if poles_input:
                     st.divider()
-                    st.header(r"🎯 4. Projeto por Fórmula de Ackermann")
+                    st.header(r"4. Projeto por Fórmula de Ackermann")
                     if det_U != 0:
-                        st.subheader(r"⚡ Realimentação de Estados (K)")
+                        st.subheader(r"Realimentação de Estados (K)")
                         show_ackermann_detailed(A, n, U, poles_input, True)
                     if det_V != 0:
                         st.divider()
-                        st.subheader(r"📡 Observador de Estados (L)")
+                        st.subheader(r"Observador de Estados (L)")
                         show_ackermann_detailed(A, n, V, poles_input, False)
                 
                 st.toast('Cálculos efetuados com sucesso!', icon='✅')
@@ -226,8 +226,8 @@ if pagina == "📊 Matrizes Diretas":
             except Exception as e:
                 st.error(f"Erro ao processar as matrizes. Verifique se digitou a matemática corretamente. Detalhes: {e}")
 
-elif pagina == "🔄 FT para Espaço de Estados":
-    st.title("🔄 FT para Espaço de Estados")
+elif pagina == "FT para Espaço de Estados":
+    st.title("FT para Espaço de Estados")
     st.markdown(r"### Conversão e Projeto Detalhado")
 
     with st.expander("📝 Inserir Polinômios e Pólos", expanded=True):
@@ -252,7 +252,7 @@ elif pagina == "🔄 FT para Espaço de Estados":
         with col_k:
             poles_k_input = st.text_input("Pólos para Realimentação K", "-4, -4, -5")
 
-    if st.button("🚀 Resolver Questão 4 Passo a Passo"):
+    if st.button("Resolver Questão 4 Passo a Passo"):
         with st.spinner('A converter a Função de Transferência... ⏳'):
             time.sleep(0.5)
             try:
@@ -277,7 +277,7 @@ elif pagina == "🔄 FT para Espaço de Estados":
                 b_coeffs = num_coeffs[1:] 
                 a_coeffs = den_coeffs[1:]
 
-                st.header(r"🏗️ a) Representação na Forma Canónica Controlável")
+                st.header(r"a) Representação na Forma Canónica Controlável")
                 st.markdown(r"A partir dos coeficientes do denominador ($a_i$) e do numerador ($b_i$), montamos as matrizes:")
                 
                 A = sp.zeros(n, n)
@@ -300,13 +300,13 @@ elif pagina == "🔄 FT para Espaço de Estados":
 
                 if poles_l_input:
                     st.divider()
-                    st.header(r"📡 b) Projeto do Observador de Estados (L)")
+                    st.header(r"b) Projeto do Observador de Estados (L)")
                     if det_V != 0: show_ackermann_detailed(A, n, V, poles_l_input, False)
                     else: st.error("❌ O sistema não é observável.")
 
                 if poles_k_input:
                     st.divider()
-                    st.header(r"⚡ c) Projeto de Realimentação de Estados (K)")
+                    st.header(r"c) Projeto de Realimentação de Estados (K)")
                     if det_U != 0: show_ackermann_detailed(A, n, U, poles_k_input, True)
                     else: st.error("❌ O sistema não é controlável.")
                 
