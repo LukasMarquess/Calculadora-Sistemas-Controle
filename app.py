@@ -13,7 +13,7 @@ except FileNotFoundError:
     st.warning("Arquivo style.css não encontrado. O site funcionará sem a estilização personalizada.")
 
 # Menu Lateral com ícones
-st.sidebar.title("🧭 Navegação")
+st.sidebar.title("Navegação")
 pagina = st.sidebar.radio("Selecione o tipo de questão:", [
     "Matrizes Diretas", 
     "FT para Espaço de Estados"
